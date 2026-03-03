@@ -1,0 +1,15 @@
+{
+  "name": "myreact",
+  "version": "1.0.0",
+  "description": "This is my react by chittibabu",
+  "main": "App.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "react",
+    "chitti"
+  ],
+  "author": "chittibabu",
+  "license": "ISC"
+}
