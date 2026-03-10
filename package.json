@@ -2,14 +2,33 @@
   "name": "myreact",
   "version": "1.0.0",
   "description": "This is my react by chittibabu",
-  "main": "App.js",
+  
   "scripts": {
+    "start":"parcel index.html",
+    "build":"parcel build index.html",
     "test": "jest"
   },
-  "keywords": [
-    "react",
-    "chitti"
-  ],
+  "keywords": [],
   "author": "chittibabu",
-  "license": "ISC"
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chittibasamsetti/my-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chittibasamsetti/my-react/issues"
+  },
+  "homepage": "https://github.com/chittibasamsetti/my-react#readme",
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  
+    "browserslist": [
+      "last 2 versions"
+    ]
+  
 }

@@ -1,3 +1,82 @@
-.class{
-    color:pink;
+
+
+.header-container{
+    /* color:red; */
+    /* border:1px solid black; */
+    height:120px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: verdana;
+    position:fixed;
+    width:100%;
+    background-color:white;
+}
+/* .header-container img{
+    width:120px;
+    padding-left:20px;
+   
+} */
+img{
+     width:110px;
+    padding-left:20px;
+}
+
+.nav-items{
+     display:flex;
+     padding-right:20px;
+     
+}
+
+.nav-items li{
+    margin:0px 20px;
+    list-style-type:none
+}
+
+.body-container{
+    /* border:1px solid red;
+    height:1000px;
+    margin-top:20px; */
+display:flex; 
+     flex-wrap: wrap;
+    /* grid-template-rows: auto auto; */
+    background-color:darkgray;
+} 
+
+.res-container{
+    /* border:1px solid green; */
+    /* height:350px; */
+    /* width:250px; */
+    background-color:white;
+    margin:5px;
+    border-radius: 10px;
+} 
+.res-container:hover{
+    background-color: azure;
+    cursor:pointer;
+    box-shadow: 2px 2px 10px black;
+}
+
+
+
+
+.res-card{
+    margin:20px 20px;
+    /* border:1px solid black; */
+
+    width:250px;
+    
+}
+
+.res-card img{
+     width:100%;
+     margin-left:-20px;
+} 
+
+.search{
+    padding:10px;
+    width:100%;
+    margin-top:120px;
+    background-color:rgb(208, 106, 70);
+    border-radius: 10px;
 }
