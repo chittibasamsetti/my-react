@@ -1,23 +1,53 @@
 // import react from "react";
 import ResContainer from "./RestaurantCard"
-import list from "../utils/mockData";
-import {useState} from "react";
-
+// import list from "../utils/mockData";
+import {useState,useEffect} from "react";
+import Shimmer from "./Shimmer";
 
 const Body=()=>{
-    const [highRated,setHighRated]=useState(list);
-    return(
-        <div className="body-container">
-            <button className="search" onClick={()=>{
-                
-                
-                setHighRated(highRated.filter(
-                    (value)=>{return value.rating>4 } 
-                  
-                ));
+    const [listData, setListData]=useState([]);
+    const [filteredData,setFilteredData]=useState([]);
 
+    const [searchText,setSearchText]=useState("");
+
+    useEffect(()=>{
+        fetchData();
+    },[])
+
+   const fetchData=async()=>{
+        const data=await fetch("https://dummyjson.com/products");
+        const json=await data.json();
+        setListData(json?.products);
+        setFilteredData(json?.products);
+   }
+
+   
+                   
+
+
+    return listData.length===0 ? <Shimmer/>: (
+        <div className="body-container">
+            <div className="search-container">
+                 <div>
+                <input type="text" className="searchBtn" value={searchText} onChange={((e)=>{setSearchText(e.target.value)})}></input>
+               
+                <button onClick={()=>{
+                    setFilteredData(listData.filter((res)=>(res.title.toLowerCase().includes(searchText.toLowerCase()))))
+                }
+                    
                 
-            }}>Search</button>
+                     
+                }>Search</button>
+                </div>
+            
+                <button className="search" onClick={()=>(
+                    setListData(
+                        listData.filter((res)=>res.rating>4)
+                    )
+                )}>HighRated</button>
+
+            </div>
+           
 
 
             {/* <ResContainer resData={listObj[0]}/>
@@ -38,7 +68,7 @@ const Body=()=>{
             <ResContainer resData={listObj[15]}/>
             <ResContainer resData={listObj[16]}/> */}
 
-            {highRated.map((item)=>{
+            {filteredData.map((item)=>{
                 return <ResContainer resData={item} key={item.id}/>
             })}
         </div>

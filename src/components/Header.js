@@ -1,6 +1,10 @@
-import {HEADER_LOGO} from "../utils/constants"
+import {HEADER_LOGO} from "../utils/constants";
+import {useState} from "react";
 
 const Header=()=>{
+   
+    const [loginUpdate,setLoginUpdate]=useState("login");
+    console.log("header renderd");
     return(
         <div className="header-container">
             <div>
@@ -11,6 +15,7 @@ const Header=()=>{
                     <li>About</li>
                     <li>Contact</li>
                     <li>Cart</li>
+                    <button className="loginBtn" onClick={()=>{loginUpdate==="login"?setLoginUpdate("logout"):setLoginUpdate("login")}}>{loginUpdate}</button>
                 </ul>
         </div>
     )
